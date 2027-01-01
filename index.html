@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HirePath — Job Portal & Placement Preparation</title>
+  <meta name="description" content="Complete Job Portal, Aptitude/DSA/Technical/HR preparation notes and practice problems, company hiring processes, and topic-wise DSA sheet tracker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Navigation -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"></button>
+          <a href="#dashboard" class="brand" data-route="dashboard">
+            <span class="brand-mark" id="brandMark"></span>
+            <span class="brand-text">Hire<span>Path</span></span>
+          </a>
+        </div>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+          <a href="#dashboard" class="nav-link active" data-route="dashboard">
+            <span class="nav-icon" data-icon="layout"></span>
+            <span>Overview</span>
+          </a>
+          <a href="#jobs" class="nav-link" data-route="jobs">
+            <span class="nav-icon" data-icon="briefcase"></span>
+            <span>Job Portal</span>
+          </a>
+          <a href="#prep" class="nav-link" data-route="prep">
+            <span class="nav-icon" data-icon="book"></span>
+            <span>Preparation</span>
+          </a>
+          <a href="#companies" class="nav-link" data-route="companies">
+            <span class="nav-icon" data-icon="building"></span>
+            <span>Companies</span>
+          </a>
+          <a href="#dsa" class="nav-link" data-route="dsa">
+            <span class="nav-icon" data-icon="code"></span>
+            <span>DSA Sheet</span>
+          </a>
+        </nav>
+
+        <div class="topbar-right">
+          <button class="search-trigger" id="cmdTrigger" title="Quick Search (Ctrl + K)">
+            <span class="search-trigger-icon" data-icon="search"></span>
+            <span class="search-trigger-text">Search anything...</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn theme-btn" id="themeToggle" title="Toggle Dark Mode" aria-label="Toggle Dark Mode"></button>
+          <button class="streak-pill" id="progressPill" title="View Overall Progress" data-route="dsa">
+            <span class="streak-dot"></span>
+            <span id="navProgressText">0% Ready</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <aside class="mobile-nav" id="mobileNav">
+      <div class="mobile-nav-head">
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <span class="brand-mark" id="mobileBrandMark"></span>
+          <span class="brand-text">Hire<span>Path</span></span>
+        </a>
+        <button class="icon-btn" id="mobileNavClose" aria-label="Close Menu"></button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#dashboard" class="nav-link" data-route="dashboard"><span class="nav-icon" data-icon="layout"></span>Overview</a>
+        <a href="#jobs" class="nav-link" data-route="jobs"><span class="nav-icon" data-icon="briefcase"></span>Job Portal</a>
+        <a href="#prep" class="nav-link" data-route="prep"><span class="nav-icon" data-icon="book"></span>Preparation Hub</a>
+        <a href="#companies" class="nav-link" data-route="companies"><span class="nav-icon" data-icon="building"></span>Companies Hiring Process</a>
+        <a href="#dsa" class="nav-link" data-route="dsa"><span class="nav-icon" data-icon="code"></span>DSA Topic Sheet</a>
+      </div>
+      <div class="mobile-nav-foot">
+        <p class="muted small">All progress is automatically saved in your browser.</p>
+      </div>
+    </aside>
+
+    <!-- Main View Outlet -->
+    <main class="main-content" id="mainContent" role="main"></main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="brand-text footer-brand">Hire<span>Path</span></span>
+          <span class="muted small">All-in-one job discovery, placement prep &amp; DSA tracking platform.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#jobs" data-route="jobs">Jobs</a>
+          <a href="#prep" data-route="prep">Prep Hub</a>
+          <a href="#companies" data-route="companies">Companies</a>
+          <a href="#dsa" data-route="dsa">DSA Sheet</a>
+          <button class="link-btn" id="footerExportBtn">Export Progress</button>
+          <button class="link-btn danger-text" id="footerResetBtn">Reset Data</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Global Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details Panel">
+    <div class="drawer-header" id="drawerHeader"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </aside>
+
+  <!-- Global Modal (Apply, Confirm, Eligibility, etc.) -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Dialog">
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdBackdrop"></div>
+  <div class="cmd-dialog" id="cmdDialog" role="dialog" aria-modal="true" aria-label="Quick Search">
+    <div class="cmd-input-wrap">
+      <span class="cmd-search-icon" data-icon="search"></span>
+      <input type="text" id="cmdInput" placeholder="Search jobs, DSA problems, prep notes, companies..." autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="importFileInput" accept=".json" hidden />
+
+  <!-- Data & App Scripts (classic scripts for seamless file:// + http:// support) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data-jobs.js"></script>
+  <script src="js/data-prep.js"></script>
+  <script src="js/data-companies.js"></script>
+  <script src="js/data-dsa.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
